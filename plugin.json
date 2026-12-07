@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "boostsale-ai",
+  "version": "1.0.0",
+  "description": "See how your B2B email outreach is going, read the replies that came in and answer them, and check a domain's email setup or a cold email before you send it.",
+  "author": { "name": "Boost Sale AI", "email": "sales@boostsale.ai", "url": "https://boostsale.ai" },
+  "homepage": "https://boostsale.ai/mcp",
+  "repository": "https://github.com/zainGohar/boostsale-mcp",
+  "keywords": ["sales", "outreach", "cold-email", "lead-generation", "replies", "email-deliverability", "spf", "dkim", "dmarc"]
+}
