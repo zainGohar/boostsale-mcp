@@ -1,6 +1,6 @@
 # boostsale.ai MCP server
 
-[boostsale.ai](https://boostsale.ai) finds business buyers for a company, emails them from separate sending domains, follows up and sorts the replies. Its MCP server lets you use it from an AI assistant: ask how your outreach is going, read the replies that came in and answer them.
+[boostsale.ai](https://boostsale.ai) finds business buyers for a company, emails them from separate sending domains, follows up and sorts the replies. Its MCP server lets you use it from an AI assistant: ask how your outreach is going, read the replies that came in and answer them. The assistant already knows your workspace (your website, what you sell and to whom, your audiences, your sender name), so you never have to tell it again.
 
 This repository holds the plugin files that point an assistant at the hosted server. There is no code to run: the server is hosted by boostsale.ai.
 
@@ -19,7 +19,8 @@ Add `https://mcp.boostsale.ai/mcp` as a custom connector or remote MCP server in
 
 | Tool | What it does | Changes anything? |
 |---|---|---|
-| `get_overview` | Whether sending is on, emails sent, replies waiting, this week against last week | No |
+| `get_workspace` | Your workspace's website, what you sell and to whom, your audiences, your sender name, whether a plan is active and your sending hours | No |
+| `get_overview` | Whether it's sending and why or why not, emails sent and booked today, replies waiting, this week against last week | No |
 | `list_replies` | Conversations waiting for an answer, or already answered | No |
 | `get_conversation` | One conversation in full, with the drafted answer | No |
 | `list_campaigns` | Campaigns with their status and reply rate | No |
@@ -32,12 +33,12 @@ Add `https://mcp.boostsale.ai/mcp` as a custom connector or remote MCP server in
 | `check_email_health` | SPF, DKIM, DMARC, mail servers and blocklists for a domain | No (also at `/free`) |
 | `check_cold_email` | Checks a cold email against the rules that get replies | No (also at `/free`) |
 | `verify_email_address` | Whether one email address exists | No |
-| `write_cold_email`, `rewrite_cold_email` | Writes or rewrites a first cold email | No |
-| `find_buyers` | Who would buy from a business's website | No |
+| `write_cold_email`, `rewrite_cold_email` | Writes or rewrites a first cold email; anything you leave out comes from your own business and sender | No |
+| `find_buyers` | Who would buy from a business's website: yours unless you name another, with the audiences you already have | No |
 
 ## What it never does
 
-It does not start a campaign, choose who gets emailed, or send a first email to anyone: it can only answer people who have already replied. It does not show or change billing or settings.
+It does not start a campaign, choose who gets emailed, or send a first email to anyone: it can only answer people who have already replied. It does not change your plan, billing or settings: it can only say whether a plan is active and where in the app to change it.
 
 ## Privacy and support
 
